@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A Christmas Miracle 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Great+Vibes&family=Poppins:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="star" viewBox="0 0 20 20"><path d="M10 0l2.4 7.6L20 10l-7.6 2.4L10 20l-2.4-7.6L0 10l7.6-2.4z"/></symbol>
+  <symbol id="person" viewBox="0 0 40 80"><circle cx="20" cy="13" r="10" fill="#e9bd93"/><path d="M20 22C6 26 4 55 2 80h36C36 55 34 26 20 22z"/></symbol>
+  <symbol id="angel" viewBox="0 0 90 90"><g class="wing" fill="#fff4cf"><path d="M40 35Q5 0 2 45q20-5 38 10z"/><path d="M50 35q35-35 38 10-20-5-38 10z"/></g><use href="#person" x="25" y="8" width="40" height="80" fill="#f8f6f0"/></symbol>
+  <symbol id="sheep" viewBox="0 0 50 35"><path stroke="#333" stroke-width="3" d="M15 22v12M32 22v12"/><ellipse cx="23" cy="18" rx="19" ry="12" fill="#f8f6f0"/><circle cx="41" cy="12" r="7" fill="#333"/></symbol>
+  <symbol id="camel" viewBox="0 0 90 70"><path fill="#a9774a" d="M8 36Q20 8 35 28Q48 6 62 33L70 12h16l-2 9-8 1-7 27-5 1v20h-5V50H30v20h-5V48z"/></symbol>
+  <symbol id="tree" viewBox="0 0 40 70"><path fill="#0f4d3a" d="M20 0L34 24h-7l10 19h-9l12 19H0l12-19H3l10-19H6z"/><path fill="#4a2c1d" d="M17 62h6v8h-6z"/></symbol>
+</svg>
+
+<div id="progress"><i></i><svg viewBox="0 0 40 20"><path fill="#8b1e2d" d="M4 6h8l4 6h14V6l6 6-4 4H10z"/><path stroke="#f2c66d" fill="none" stroke-width="2" d="M3 18h30q6 0 5-5"/></svg></div>
+<div id="lights" aria-hidden="true"></div>
+<canvas id="snow" aria-hidden="true"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+<button id="motion" class="btn small" aria-pressed="false">Animation: on</button>
+
+<div id="gate">
+  <p class="script">Someone has a gift for you</p>
+  <div class="gift"><div class="lid"></div><div class="box"></div><div class="ribbon"></div><div class="bow"></div></div>
+  <button id="open" class="btn">Open Your Gift</button>
+</div>
+<div id="flash"></div>
+
+<aside id="music" hidden>
+  <div id="player"></div>
+  <button id="play" class="btn small" aria-label="Play or pause music">Play</button>
+  <input id="vol" type="range" min="0" max="100" value="55" aria-label="Music volume">
+  <a id="yt" href="https://youtu.be/a74dKvGEZJI" target="_blank" rel="noopener" hidden>Open song on YouTube</a>
+</aside>
+
+<main>
+<section id="hero">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <button id="moon" aria-label="Moon"></button>
+  <button id="bethlehem" aria-label="Star of Bethlehem"><span class="rays"></span><svg><use href="#star"/></svg></button>
+  <i class="cloud"></i><i class="cloud two"></i>
+  <div id="sleigh" aria-hidden="true"><svg viewBox="0 0 120 30"><path fill="#1c1440" stroke="#f2c66d" d="M5 8h16l6 10h25V8l10 9-7 9H15zM70 20l8-9 4-8 4 7 10 2-6 10-2-6h-10l-6 8z"/></svg></div>
+  <h1 class="script letters">A Christmas Miracle</h1>
+  <p class="letters">Merry Christmas 2026</p>
+  <svg class="village" viewBox="0 0 400 140" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path fill="#28406b" d="M0 90Q90 40 200 85T400 70v70H0z"/>
+    <use href="#tree" x="10" y="55" width="40" height="70"/><use href="#tree" x="345" y="50" width="45" height="75"/>
+    <g fill="#8b1e2d"><path d="M80 100V75l25-20 25 20v25z"/><path d="M160 105V70l22-30 22 30v35z"/><path d="M245 102V78l28-20 28 20v24z"/></g>
+    <g class="windows" fill="#ff9f43"><path d="M92 80h9v10h-9zM110 80h9v10h-9zM177 75h10v14h-10zM258 82h10v10h-10zM280 82h10v10h-10z"/></g>
+    <path fill="#f8f6f0" d="M0 115Q100 90 210 112T400 105v35H0z"/>
+  </svg>
+  <a class="scroll" href="#letter">Scroll to begin ↓</a>
+</section>
+
+<section id="letter">
+  <h2 class="script letters">A Letter for You</h2>
+  <button id="envelope" aria-label="Open the letter"><span class="flap"></span><span class="seal">✝</span></button>
+  <article class="card paper" hidden><p id="typed" aria-live="polite"></p><button id="showall" class="btn small">Show all</button></article>
+</section>
+
+<section id="journey">
+  <h2 class="script letters">The Nativity Journey</h2>
+  <div class="stage">
+    <figure class="chapter on">
+      <svg viewBox="0 0 320 200" role="img" aria-label="The angel appears to Mary"><circle class="glow" cx="100" cy="90" r="70"/><use href="#angel" x="45" y="30" width="110" height="110"/><use href="#person" x="210" y="80" width="50" height="100" fill="#3b6fb6"/></svg>
+      <figcaption>The angel Gabriel came to Mary in Nazareth and told her she would bear a son named Jesus. She answered in faith. <cite>Luke 1:26–38</cite></figcaption>
+    </figure>
+    <figure class="chapter">
+      <svg viewBox="0 0 320 200" role="img" aria-label="Mary and Joseph travel to Bethlehem"><g class="drift" fill="#f2c66d"><use href="#star" x="40" y="20" width="10" height="10"/><use href="#star" x="160" y="40" width="8" height="8"/><use href="#star" x="270" y="15" width="12" height="12"/></g><path fill="#8d8178" d="M120 120h80l15-35 20 8-12 17-14 30v45h-9v-35h-55v35h-9v-40z"/><use href="#person" x="135" y="55" width="40" height="75" fill="#3b6fb6"/><use href="#person" x="65" y="80" width="50" height="105" fill="#7a4b2a"/></svg>
+      <figcaption>Joseph and Mary travelled from Nazareth to Bethlehem, the city of David, to be registered. <cite>Luke 2:1–5</cite></figcaption>
+    </figure>
+    <figure class="chapter">
+      <svg viewBox="0 0 320 200" role="img" aria-label="Jesus is born and laid in a manger"><path fill="#4a2c1d" d="M40 70L160 15l120 55-8 10-112-50L48 80z"/><circle class="glow" cx="160" cy="135" r="65"/><use href="#person" x="80" y="85" width="50" height="100" fill="#3b6fb6"/><use href="#person" x="200" y="75" width="52" height="110" fill="#7a4b2a"/><path fill="#a9774a" d="M130 145h60l-10 30h-40zM132 170l-8 15M188 170l8 15"/><ellipse cx="160" cy="145" rx="23" ry="9" fill="#f8f6f0"/><circle cx="147" cy="141" r="7" fill="#e9bd93"/></svg>
+      <figcaption>Mary brought forth her firstborn son and laid him in a manger, for there was no room for them in the inn. <cite>Luke 2:6–7</cite></figcaption>
+    </figure>
+    <figure class="chapter">
+      <svg viewBox="0 0 320 200" role="img" aria-label="Angels appear to the shepherds"><use href="#angel" x="40" y="5" width="70" height="70"/><use href="#angel" x="125" y="0" width="85" height="85"/><use href="#angel" x="225" y="12" width="65" height="65"/><use href="#person" x="45" y="95" width="45" height="90" fill="#7a4b2a"/><use href="#person" x="100" y="105" width="40" height="80" fill="#8b1e2d"/><use href="#sheep" x="165" y="150" width="50" height="35"/><use href="#sheep" x="225" y="140" width="60" height="42"/></svg>
+      <figcaption>An angel brought shepherds good tidings, a host of heaven praised God, and they hurried to find the child. <cite>Luke 2:8–20</cite></figcaption>
+    </figure>
+    <figure class="chapter">
+      <svg viewBox="0 0 320 200" role="img" aria-label="Wise Men follow the star"><use class="glow" href="#star" x="255" y="10" width="40" height="40"/><g class="drift"><use href="#camel" x="10" y="100" width="90" height="70"/><use href="#camel" x="110" y="115" width="90" height="70"/><use href="#camel" x="210" y="100" width="90" height="70"/><use href="#person" x="35" y="75" width="25" height="50" fill="#8b1e2d"/><use href="#person" x="135" y="90" width="25" height="50" fill="#0f4d3a"/><use href="#person" x="235" y="75" width="25" height="50" fill="#6b3fa0"/><path fill="#f2c66d" d="M58 100h9v9h-9zM158 115h9v9h-9zM258 100h9v9h-9z"/></g></svg>
+      <figcaption>Wise men from the east followed the star, worshipped the child and gave gold, frankincense and myrrh. <cite>Matthew 2:1–11</cite></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="verses">
+  <h2 class="script letters">Verses of Light</h2>
+  <div class="grid">
+    <button class="flip card" data-ref="Isaiah 9:6">For unto us a child is born, unto us a son is given: and the government shall be upon his shoulder: and his name shall be called Wonderful, Counsellor, The mighty God, The everlasting Father, The Prince of Peace.</button>
+    <button class="flip card" data-ref="Luke 2:10–11">And the angel said unto them, Fear not: for, behold, I bring you good tidings of great joy, which shall be to all people. For unto you is born this day in the city of David a Saviour, which is Christ the Lord.</button>
+    <button class="flip card" data-ref="John 1:14">And the Word was made flesh, and dwelt among us, (and we beheld his glory, the glory as of the only begotten of the Father,) full of grace and truth.</button>
+    <button class="flip card" data-ref="John 3:16">For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.</button>
+    <button class="flip card" data-ref="John 8:12">Then spake Jesus again unto them, saying, I am the light of the world: he that followeth me shall not walk in darkness, but shall have the light of life.</button>
+    <button class="flip card" data-ref="Matthew 1:23">Behold, a virgin shall be with child, and shall bring forth a son, and they shall call his name Emmanuel, which being interpreted is, God with us.</button>
+  </div>
+</section>
+
+<section id="decorate">
+  <h2 class="script letters">Decorate the Tree</h2>
+  <p>Pick a decoration, then tap the tree.</p>
+  <div id="picker" class="row"></div>
+  <svg id="bigtree" viewBox="0 0 300 380" tabindex="0" role="button" aria-label="Christmas tree. Tap or press Enter to hang a decoration"><use href="#tree" x="10" y="35" width="280" height="340" preserveAspectRatio="none"/><g id="bulbs"></g><g id="hung"></g><use id="topstar" href="#star" x="128" y="10" width="44" height="44"/></svg>
+  <div class="row"><button id="lightup" class="btn">Light It Up</button><button id="colours" class="btn">Change Light Colours</button><button id="reset" class="btn">Start Again</button></div>
+</section>
+
+<section id="advent"><h2 class="script letters">Advent Candles</h2><div id="candles" class="row"></div><p id="candlemsg" aria-live="polite">Tap a candle to light it.</p></section>
+
+<section id="gifts"><h2 class="script letters">Nine Gifts of Blessing</h2><p aria-live="polite"><b id="count">0</b> of 9 opened</p><div id="boxes" class="grid three"></div></section>
+
+<section id="globe">
+  <h2 class="script letters">The Magic Snow Globe</h2>
+  <button id="glass" aria-label="Snow globe. Tap to swirl, hold for a surprise"><canvas id="globesnow"></canvas>
+    <svg viewBox="0 0 200 200"><path fill="#f8f6f0" d="M0 165q100-30 200 0v35H0z"/><path fill="#8b1e2d" d="M70 160v-55l30-25 30 25v55zM90 85V55l10-18 10 18v30z"/><path class="windows" fill="#ff9f43" d="M80 120h10v18H80zM110 120h10v18h-10zM94 140h12v20H94z"/><path class="bell" fill="#f2c66d" d="M95 72q0-12 5-12t5 12z"/><path stroke="#333" stroke-width="3" d="M155 165v-55"/><circle class="glow" cx="155" cy="108" r="9"/><use href="#tree" x="25" y="110" width="35" height="55"/><use href="#tree" x="165" y="125" width="25" height="40"/></svg>
+  </button>
+</section>
+
+<section id="lanterns"><h2 class="script letters">Prayer Lanterns</h2><p>Your words stay on this screen only.</p><form id="wishform" class="row"><input id="wish" maxlength="80" required aria-label="Your wish or prayer" placeholder="Write a wish or prayer"><button class="btn">Release lantern</button></form><div id="skylane"></div></section>
+
+<section id="quiz"><h2 class="script letters">Christmas Quiz</h2><div id="quizbox" class="card" aria-live="polite"></div></section>
+
+<section id="heart">
+  <h2 class="script letters">From My Heart</h2>
+  <div class="card paper scrollpaper">
+    <p>My dear friend,</p>
+    <p>This Christmas I wish you the love that came down to Bethlehem.</p>
+    <p>May His peace rest in your home and quiet every worry.</p>
+    <p>May we forgive freely, as we have been forgiven.</p>
+    <p>Thank you for your friendship, your kindness and your prayers.</p>
+    <p>I am grateful for you, today and always.</p>
+  </div>
+</section>
+
+<section id="finale">
+  <canvas id="fireworks" aria-label="Stars spelling Merry Christmas" role="img"></canvas>
+  <div class="bells" aria-hidden="true">🔔 🔔</div>
+  <h2 class="script letters">Thank you for being my friends</h2>
+  <div class="row"><button id="replay" class="btn">Replay the Magic</button><button id="send" class="btn">Send Snow</button></div>
+  <footer>Made with love, <span id="myname">XERON</span></footer>
+</section>
+</main>
+
+<dialog id="popup"><button class="close btn small" aria-label="Close">X</button><p></p></dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="script.js"></script>
+<script src="countdown.js"></script>
+</body>
+</html>
